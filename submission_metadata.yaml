@@ -1,0 +1,75 @@
+# Redrob Hackathon — Submission Metadata
+# Saved as submission_metadata.yaml in the repo root
+
+# ============================================================================
+# Team identity
+# ============================================================================
+team_name: "TalentSync_AI"  # Used in leaderboard and announcements
+
+primary_contact:
+  name: "Akash G M"
+  email: "akash@example.com"   # Used for all organizer communication
+  phone: "+91-9999999999"        # Used for top-50 / top-10 outreach
+
+team_members:
+  - name: "Akash G M"
+    email: "akash@example.com"
+    role: "AI Engineer"          # Optional, e.g. "Team Lead", "Backend", "Data"
+
+# ============================================================================
+# Code and reproducibility
+# ============================================================================
+github_repo: "https://github.com/akashgm600-ux/Job-matching_AI"
+# Required. Must be reachable. Private repos OK if you can grant organizer
+# access at Stage 3.
+
+sandbox_link: "https://job-matching-ai.streamlit.app"
+# Required. A working hosted environment where the ranker can be run on a small candidate sample.
+
+reproduce_command: "python rank.py --candidates ./candidates.jsonl --out ./submission.csv"
+# The single command that produces submission.csv from candidates.jsonl.
+# Completes within 15 seconds on CPU with no network.
+
+# ============================================================================
+# Compute environment
+# ============================================================================
+compute:
+  platform: "Local PC"                          # Or: "AWS EC2 c5.4xlarge", "Local Linux box", etc.
+  cpu_cores: 8                                  # Number of CPU cores used
+  ram_gb: 16                                    # Available RAM in GB
+  python_version: "3.11.4"                      # python --version
+  os: "Windows 11"                              # Or "Ubuntu 22.04 LTS", etc.
+  uses_gpu_for_inference: false                 # Must be false
+  has_network_during_ranking: false             # Must be false
+  pre_computation_required: false               # true if you pre-compute embeddings
+  pre_computation_time_minutes: 0               # Approximate, if applicable
+
+# ============================================================================
+# AI tools declaration
+# ============================================================================
+ai_tools_used:
+  - "Gemini"
+  - "Claude"
+
+ai_usage_summary: |
+  Used Gemini for data structure research and exploring the candidate pool.
+  Used Claude for refactoring the rule-based ranker and drafting README documents.
+  No candidate data was uploaded to any hosted service during the final ranking execution.
+
+# ============================================================================
+# Approach summary
+# ============================================================================
+methodology_summary: |
+  Rule-based candidate ranking with strict honeypot filtering (YoE mismatch, date spans, impossible tech durations, expert skill durations).
+  Matches candidates based on YoE, title relevance, skills matching (embed retrieval, vector DBs, ranking evaluation), and distributed systems nice-to-haves,
+  multiplied by behavioral availability signals (notice period, active dates, recruiter response rate).
+
+# ============================================================================
+# Declarations
+# ============================================================================
+declarations:
+  read_submission_spec: true        # I have read submission_spec.md in full
+  code_is_original_work: true       # My code is my team's original work
+  no_collusion: true                # I have not coordinated my submission with other teams
+  honeypot_check_done: true         # OPTIONAL — set true if you explicitly checked for honeypots in your ranking
+  reproduction_tested: true         # I have tested that my reproduce_command runs end-to-end

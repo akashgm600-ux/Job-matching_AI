@@ -1,0 +1,25 @@
+# Ignore the massive candidate pool data file (487MB)
+candidates.jsonl
+[PUB]*
+
+# Ignore Python cache & temporary folders
+__pycache__/
+*.pyc
+.ipynb_checkpoints/
+.streamlit/
+.DS_Store
+
+# Ignore temporary/scratch files from data inspection
+detected_honeypots.json
+definite_honeypots.json
+extract_docx.py
+inspect_data.py
+inspect_honeypot_examples.py
+inspect_honeypots.py
+inspect_samples.py
+inspect_founding.py
+count_impossible_tech.py
+search_founded.py
+explore_yoe_diff.py
+explore_tech_durations.py
+*.txt
